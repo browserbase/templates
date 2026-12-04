@@ -1,0 +1,37 @@
+{
+  "name": "humanless-email-login-template",
+  "version": "1.0.0",
+  "description": "Stagehand + Browserbase + Humanless: email OTP and magic-link sign-in on apps you own or are authorized to test",
+  "type": "module",
+  "main": "index.ts",
+  "scripts": {
+    "start": "tsx index.ts",
+    "dev": "tsx watch index.ts"
+  },
+  "keywords": [
+    "stagehand",
+    "browserbase",
+    "automation",
+    "email-verification",
+    "otp",
+    "magic-link",
+    "humanless"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@browserbasehq/stagehand": "4.0.0",
+    "dotenv": "^16.0.0",
+    "humanless": "0.1.1",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "packageManager": "pnpm@10.24.0"
+}
