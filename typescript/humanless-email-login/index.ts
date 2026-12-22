@@ -38,16 +38,18 @@ async function main() {
   const identity = await humanless.createIdentity({ channels: ["email"], ttl_seconds: 900 });
   console.log(`Created inbox ${identity.email}`);
 
-  const browser = await browserbase.launch({
-    apiKey: process.env.BROWSERBASE_API_KEY!,
-  });
-  const stagehand = await Stagehand.create({
-    browser: browser,
-    model: { modelName: "google/gemini-2.5-flash" },
-    logging: { level: "error" },
-  });
-
+  let browser: Awaited<ReturnType<typeof browserbase.launch>> | undefined;
+  let stagehand: Awaited<ReturnType<typeof Stagehand.create>> | undefined;
   try {
+    browser = await browserbase.launch({
+      apiKey: process.env.BROWSERBASE_API_KEY!,
+    });
+    stagehand = await Stagehand.create({
+      browser,
+      model: { modelName: "google/gemini-2.5-flash" },
+      logging: { level: "error" },
+    });
+
     const page = (await browser.context.pages())[0];
 
     console.log(`Navigating to ${APP_URL}...`);
@@ -89,12 +91,11 @@ async function main() {
     const { data } = await stagehand.extract(STEPS.readResult, z.object({ result: z.string() }));
     console.log("Result:", data.result);
   } finally {
-    await stagehand.close().catch((error) => console.warn("Stagehand cleanup warning:", error));
-    await browser.close().catch((error) => console.warn("Browser cleanup warning:", error));
+    await stagehand?.close().catch((error) => console.warn("Stagehand cleanup warning:", error));
+    await browser?.close().catch((error) => console.warn("Browser cleanup warning:", error));
     await humanless
       .deleteIdentity(identity.identity_id)
       .catch((error) => console.warn("Humanless cleanup warning:", error));
-    console.log("Session closed and inbox deleted");
   }
 }
 
